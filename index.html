@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرحبا بيك, soutenez notre court-métrage</title>
+<meta name="claude:search" content="Page de financement participatif en français pour le court-métrage « مرحبا بيك », avec un objectif de 7 000 DT. On choisit un montant sur une pellicule interactive, on remplit le formulaire de soutien et on l’envoie par WhatsApp ou e-mail.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7eef2;--card:#fff;--ink:#2a1433;--soft:#6c5874;--line:#d9c6d2;--accent:#b3265a;--on:#fff;--lamp:#ffbe3d;--film:#2a1433;--off:#57405f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d0f25;--card:#2a1833;--ink:#f7eaf0;--soft:#c3abc9;--line:#50365b;--accent:#ff7aa2;--on:#2a0c18;--film:#0e0613;--off:#43304b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d0f25;--card:#2a1833;--ink:#f7eaf0;--soft:#c3abc9;--line:#50365b;--accent:#ff7aa2;--on:#2a0c18;--film:#0e0613;--off:#43304b}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Alexandria,system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:2rem 1.2rem 4rem}
+h1{font:700 clamp(4rem,19vw,9rem)/1.2 "Reem Kufi",Alexandria,sans-serif;margin:0;text-align:center;color:var(--accent)}
+h2{font-weight:700;font-size:1.4rem;margin:3rem 0 .6rem}
+.center{text-align:center}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:2rem;padding:.8rem 1.5rem;font:700 1rem Alexandria,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.film{background:var(--film);color:#f7eaf0;margin:2rem 0 0;padding:.6rem;border-radius:6px}
+.holes{height:10px;background:repeating-linear-gradient(90deg,#f7eaf0 0 9px,transparent 9px 22px);opacity:.7}
+.frames{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:.6rem 0}
+.frames i{aspect-ratio:3/4;background:var(--off);border-radius:2px;transition:background .25s}
+.frames i.raised{background:#e5567a}
+.frames i.mine{background:var(--lamp)}
+.film p{margin:.5rem .2rem;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.chips label{border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.45rem 1rem;cursor:pointer}
+.chips label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.chips input{accent-color:var(--accent);margin:0 .4rem 0 0}
+.field{display:block;margin:1rem 0;font-weight:500}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:300 1rem Alexandria,system-ui,sans-serif}
+fieldset{border:0;padding:0;margin:1.2rem 0;min-width:0}
+legend{font-weight:500}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+[hidden]{display:none!important}
+#done{background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:1.2rem;margin-top:1.5rem}
+#done pre{white-space:pre-wrap;font:inherit;font-size:.9rem;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+a{color:var(--accent)}
+.btn:not(.ghost){color:var(--on)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frames i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="center">
+  <h1 lang="ar" dir="rtl">مرحبا بيك</h1>
+  <p>Un projet de court-métrage</p>
+  <a class="btn" href="#soutenir">Soutenir le film</a>
+</header>
+
+<div class="film">
+  <div class="holes"></div>
+  <div class="frames" id="frames" aria-hidden="true"></div>
+  <p id="meter" aria-live="polite"></p>
+  <div class="holes"></div>
+</div>
+
+<h2>Synopsis</h2>
+<p>Après des années de privation, un homme se voit offrir sa première chance — peut-être aussi la seule — de connaître l’amour et de découvrir la sexualité.</p>
+
+<h2>À propos du projet</h2>
+<p>Le projet « مرحبا بيك » est né de la rencontre de deux cinéphiles animés par un même rêve : raconter une histoire à travers le cinéma et donner vie à une vision artistique commune.</p>
+<p>Porté par la passion et la créativité, c’est avant tout une aventure humaine et cinématographique. Nous souhaitons réunir des personnes passionnées et motivées, prêtes à mettre leurs compétences au service d’une même réalisation.</p>
+
+<h2 id="soutenir">Soutenez notre projet</h2>
+<p>Chaque contribution, quelle que soit son importance, est un pas de plus vers la réalisation de notre film.</p>
+
+<form id="form">
+  <label class="field">Nom et prénom *<input type="text" name="nom" required autocomplete="name"></label>
+  <label class="field">Numéro de téléphone *<input type="tel" name="tel" required autocomplete="tel" pattern="[+0-9 ().\-]{8,}" title="Au moins 8 chiffres"></label>
+  <label class="field">Adresse mail *<input type="email" name="mail" required autocomplete="email"></label>
+
+  <fieldset>
+    <legend>Quel type de soutien souhaitez-vous apporter ? *</legend>
+    <div class="chips">
+      <label><input type="radio" name="type" value="Contribution financière" required checked>Contribution financière</label>
+      <label><input type="radio" name="type" value="Sponsoring / Partenariat">Sponsoring / Partenariat</label>
+      <label><input type="radio" name="type" value="Autre forme de soutien">Autre forme de soutien</label>
+    </div>
+  </fieldset>
+  <label class="field" id="autreType" hidden>Précisez votre forme de soutien<textarea name="autre" rows="3"></textarea></label>
+
+  <fieldset>
+    <legend>Quel montant souhaitez-vous contribuer, en dinars ?</legend>
+    <div class="chips" id="quick"></div>
+    <input type="number" name="montant" min="1" step="any" inputmode="decimal" aria-label="Montant en dinars" placeholder="Autre montant (DT)">
+  </fieldset>
+
+  <fieldset>
+    <legend>Quel moyen de contribution envisagez-vous ?</legend>
+    <p><a href="https://ba9chich.com/fr/RayenBahron.tn" target="_blank" rel="noopener">Ouvrir la page Bakchich</a></p>
+    <div class="chips">
+      <label><input type="radio" name="moyen" value="Espèces">Espèces</label>
+      <label><input type="radio" name="moyen" value="Via Bakchich" id="bak">Via Bakchich</label>
+      <label><input type="radio" name="moyen" value="Autre moyen de paiement">Autre moyen de paiement</label>
+    </div>
+  </fieldset>
+  <label class="field" id="autreMoyen" hidden>Précisez comment<input type="text" name="comment"></label>
+
+  <button class="btn" type="submit">Préparer mon message</button>
+</form>
+
+<section id="done" hidden tabindex="-1">
+  <strong>Dernière étape : envoyez-nous votre message</strong>
+  <p>Votre soutien nous parvient seulement après l’envoi. Aucun paiement n’est effectué sur cette page.</p>
+  <pre id="msg"></pre>
+  <div class="row">
+    <a class="btn" id="wa" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+    <a class="btn ghost" id="em">Envoyer par e-mail</a>
+    <button class="btn ghost" type="button" id="copy">Copier le message</button>
+  </div>
+</section>
+
+<h2>Contactez-nous</h2>
+<p>Téléphone / WhatsApp : <a href="tel:+21658994121">+216 58 994 121</a><br>
+E-mail : <a href="mailto:rayenbahroun02@gmail.com">rayenbahroun02@gmail.com</a><br>
+Facebook : <a href="https://www.facebook.com/rayen.bahroun.912648" target="_blank" rel="noopener">Rayen Bahroun</a><br>
+Instagram : <a href="https://instagram.com/rayenbahroun.tv" target="_blank" rel="noopener">rayenbahroun.tv</a></p>
+<p class="center"><strong>Ensemble, donnons vie à ce projet !</strong></p>
+</main>
+<script>
+const GOAL = 7000;
+const RAISED = 0; // Mettre à jour avec le total réellement reçu (en DT)
+const $ = id => document.getElementById(id);
+const f = $('form');
+const fmt = n => n.toLocaleString('fr-FR') + ' DT';
+for (let i = 0; i < 28; i++) $('frames').appendChild(document.createElement('i'));
+[1, 5, 10, 50].forEach(v => {
+  const l = document.createElement('label');
+  l.innerHTML = '<input type="radio" name="rapide" value="' + v + '">' + v + ' DT';
+  $('quick').appendChild(l);
+});
+function update(e) {
+  if (e && e.target.name === 'rapide') f.montant.value = e.target.value;
+  if (e && e.target.name === 'montant') f.querySelectorAll('[name=rapide]').forEach(r => r.checked = r.value === f.montant.value);
+  $('autreType').hidden = f.type.value !== 'Autre forme de soutien';
+  $('autreMoyen').hidden = f.moyen.value !== 'Autre moyen de paiement';
+  const m = Math.max(0, Number(f.montant.value) || 0);
+  const a = Math.round(RAISED / 250), b = m ? Math.max(1, Math.round(m / 250)) : 0;
+  [...$('frames').children].forEach((el, i) => el.className = i < a ? 'raised' : i < a + b ? 'mine' : '');
+  $('meter').textContent = fmt(RAISED) + ' réunis sur ' + fmt(GOAL) + '. Une image représente 250 DT.' +
+    (m ? ' Votre ' + fmt(m) + ' = ' + (m / GOAL * 100).toLocaleString('fr-FR', {maximumFractionDigits: 2}) + ' % du budget.' : ' Choisissez un montant pour éclairer votre part.');
+  if (e) $('done').hidden = true;
+}
+f.addEventListener('input', update);
+$('bak').addEventListener('click', () => window.open('https://ba9chich.com/fr/RayenBahron.tn', '_blank', 'noopener'));
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(f), g = k => (d.get(k) || '').trim();
+  const text = ['Bonjour, je souhaite soutenir le court-métrage « مرحبا بيك ».', '',
+    'Nom et prénom : ' + g('nom'), 'Téléphone : ' + g('tel'), 'E-mail : ' + g('mail'), 'Soutien : ' + g('type'),
+    g('type') === 'Autre forme de soutien' && g('autre') && 'Précision : ' + g('autre'),
+    g('montant') && 'Montant : ' + g('montant') + ' DT',
+    g('moyen') && 'Moyen : ' + g('moyen'),
+    g('moyen') === 'Autre moyen de paiement' && g('comment') && 'Comment : ' + g('comment')
+  ].filter(x => typeof x === 'string').join('\n');
+  $('msg').textContent = text;
+  $('wa').href = 'https://wa.me/21658994121?text=' + encodeURIComponent(text);
+  $('em').href = 'mailto:rayenbahroun02@gmail.com?subject=' + encodeURIComponent('Soutien au court-métrage') + '&body=' + encodeURIComponent(text);
+  $('copy').textContent = 'Copier le message';
+  $('done').hidden = false;
+  $('done').focus();
+});
+$('copy').addEventListener('click', () => {
+  const fail = () => { getSelection().selectAllChildren($('msg')); $('copy').textContent = 'Texte sélectionné, copiez-le'; };
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText($('msg').textContent).then(() => $('copy').textContent = 'Message copié', fail);
+});
+update();
+</script>
+</body>
+</html>
