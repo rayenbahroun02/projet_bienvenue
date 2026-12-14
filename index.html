@@ -114,12 +114,12 @@ a{color:var(--accent)}
   </fieldset>
   <label class="field" id="autreMoyen" hidden>Précisez comment<input type="text" name="comment"></label>
 
-  <button class="btn" type="submit">Préparer mon message</button>
+  <button class="btn" type="submit">Envoyer mon soutien</button>
 </form>
 
 <section id="done" hidden tabindex="-1">
-  <strong>Dernière étape : envoyez-nous votre message</strong>
-  <p>Votre soutien nous parvient seulement après l’envoi. Aucun paiement n’est effectué sur cette page.</p>
+  <strong id="status" role="status"></strong>
+  <p>Aucun paiement n’est effectué sur cette page.</p>
   <pre id="msg"></pre>
   <div class="row">
     <a class="btn" id="wa" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
@@ -143,6 +143,9 @@ Instagram : <a href="https://www.instagram.com/saddemmohamed05/" target="_blank"
 <p class="center"><strong>Ensemble, donnons vie à ce projet !</strong></p>
 </main>
 <script>
+// Collez ici les deux valeurs de votre projet Supabase
+const SUPABASE_URL = 'https://csakvxxgnznahtbqnzwh.supabase.co';  // https://xxxx.supabase.co
+const SUPABASE_KEY = 'sb_publishable_8fEUhSghn4H7vUSmvU0s4w_9hH_UY7y';  // sb_publishable_... (jamais la clé secrète)
 const GOAL = 7000;
 const RAISED = 0; // Mettre à jour avec le total réellement reçu (en DT)
 const $ = id => document.getElementById(id);
@@ -168,7 +171,7 @@ function update(e) {
 }
 f.addEventListener('input', update);
 $('bak').addEventListener('click', () => window.open('https://ba9chich.com/fr/RayenBahron.tn', '_blank', 'noopener'));
-f.addEventListener('submit', e => {
+f.addEventListener('submit', async e => {
   e.preventDefault();
   const d = new FormData(f), g = k => (d.get(k) || '').trim();
   const text = ['Bonjour, je souhaite soutenir le court-métrage « مرحبا بيك ».', '',
@@ -182,6 +185,22 @@ f.addEventListener('submit', e => {
   $('wa').href = 'https://wa.me/21651039722?text=' + encodeURIComponent(text);
   $('em').href = 'mailto:rayenbahroun02@gmail.com?subject=' + encodeURIComponent('Soutien au court-métrage') + '&body=' + encodeURIComponent(text);
   $('copy').textContent = 'Copier le message';
+  const btn = f.querySelector('[type=submit]');
+  btn.disabled = true;
+  let saved = false;
+  try {
+    const r = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/soutiens', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ nom: g('nom'), tel: g('tel'), mail: g('mail'), type: g('type'),
+        autre: g('autre') || null, montant: Number(g('montant')) || null,
+        moyen: g('moyen') || null, comment: g('comment') || null })
+    });
+    saved = !!SUPABASE_URL && r.ok;
+    if (!r.ok) console.error(await r.text());
+  } catch (err) { console.error(err); }
+  btn.disabled = false;
+  $('status').textContent = saved ? 'Merci, votre soutien est enregistré.' : 'L’enregistrement a échoué : envoyez-nous ce message par WhatsApp ou e-mail.';
   $('done').hidden = false;
   $('done').focus();
 });
