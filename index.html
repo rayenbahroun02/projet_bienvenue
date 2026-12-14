@@ -47,6 +47,9 @@ a{color:var(--accent)}
 .works img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--film);border-radius:6px}
 .works figcaption{margin-top:.6rem;font-size:.9rem}
 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;font-size:.85rem;overflow-wrap:anywhere}
+dialog{max-width:min(24rem,90vw);background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:12px;padding:1.5rem;text-align:center}
+dialog::backdrop{background:rgba(20,5,28,.7)}
+dialog h2{margin-top:0}
 </style>
 </head>
 <body>
@@ -114,7 +117,10 @@ a{color:var(--accent)}
   </fieldset>
   <label class="field" id="autreMoyen" hidden>Précisez comment<input type="text" name="comment"></label>
 
-  <button class="btn" type="submit">Envoyer mon soutien</button>
+  <div class="row">
+    <button class="btn" type="submit">Envoyer mon soutien</button>
+    <button class="btn ghost" type="submit" id="send2">Soumettre le soutien</button>
+  </div>
 </form>
 
 <section id="done" hidden tabindex="-1">
@@ -141,6 +147,11 @@ Facebook : <a href="https://www.facebook.com/saddem.mohamed.2025" target="_blank
 Instagram : <a href="https://www.instagram.com/saddemmohamed05/" target="_blank" rel="noopener">saddemmohamed05</a></p>
 </div>
 <p class="center"><strong>Ensemble, donnons vie à ce projet !</strong></p>
+<dialog id="pop" aria-labelledby="popTitle">
+  <h2 id="popTitle"></h2>
+  <p id="popText"></p>
+  <button class="btn" type="button" id="go">Continuer</button>
+</dialog>
 </main>
 <script>
 // Collez ici les deux valeurs de votre projet Supabase
@@ -185,8 +196,9 @@ f.addEventListener('submit', async e => {
   $('wa').href = 'https://wa.me/21651039722?text=' + encodeURIComponent(text);
   $('em').href = 'mailto:rayenbahroun02@gmail.com?subject=' + encodeURIComponent('Soutien au court-métrage') + '&body=' + encodeURIComponent(text);
   $('copy').textContent = 'Copier le message';
-  const btn = f.querySelector('[type=submit]');
-  btn.disabled = true;
+  const btns = f.querySelectorAll('[type=submit]');
+  if (btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
   let saved = false;
   try {
     const r = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/soutiens', {
@@ -199,10 +211,15 @@ f.addEventListener('submit', async e => {
     saved = !!SUPABASE_URL && r.ok;
     if (!r.ok) console.error(await r.text());
   } catch (err) { console.error(err); }
-  btn.disabled = false;
+  btns.forEach(b => b.disabled = false);
   $('status').textContent = saved ? 'Merci, votre soutien est enregistré.' : 'L’enregistrement a échoué : envoyez-nous ce message par WhatsApp ou e-mail.';
   $('done').hidden = false;
   $('done').focus();
+  if (e.submitter && e.submitter.id === 'send2') {
+    $('popTitle').textContent = saved ? 'Merci et مرحبا بيك !' : 'Envoi non enregistré';
+    $('popText').textContent = saved ? 'Votre soutien est enregistré. Chaque dinar nous rapproche du tournage.' : 'Envoyez-nous votre message par WhatsApp ou e-mail.';
+    $('pop').showModal();
+  }
 });
 $('copy').addEventListener('click', () => {
   const fail = () => { getSelection().selectAllChildren($('msg')); $('copy').textContent = 'Texte sélectionné, copiez-le'; };
@@ -210,6 +227,8 @@ $('copy').addEventListener('click', () => {
   navigator.clipboard.writeText($('msg').textContent).then(() => $('copy').textContent = 'Message copié', fail);
 });
 update();
+$('go').addEventListener('click', () => { $('pop').close(); $('done').scrollIntoView(); });
+$('pop').addEventListener('click', e => { if (e.target === $('pop')) $('pop').close(); });
 </script>
 </body>
 </html>
